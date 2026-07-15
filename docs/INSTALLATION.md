@@ -59,7 +59,7 @@ Get-Content .\threads-follow-keeper-v2.0.0.zip.sha256
 需要 Node.js 18 或以上版本：
 
 ```powershell
-git clone <repository-url>
+git clone https://github.com/gouzei-kanekoe/threads-follow-keeper.git
 cd threads-follow-keeper
 npm ci
 npm test
