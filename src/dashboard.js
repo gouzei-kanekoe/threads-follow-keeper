@@ -135,6 +135,7 @@ initialize().catch((error) => showToast(friendlyError(error)));
 
 async function initialize() {
   updateBbsClock();
+  setInterval(updateBbsClock, 30_000);
   const stored = await chrome.storage.local.get(["tfkProfiles", "tfkActiveProfile", "tfkTheme"]);
   currentTheme = normalizeTheme(stored.tfkTheme);
   applyTheme(currentTheme);
@@ -226,23 +227,36 @@ async function importSelectedFiles(fileList) {
 
 async function readImportEntries(files) {
   const entries = [];
+  const limitError = () => new Error("官方 ZIP 的可讀內容超過 80 MB 安全解析上限。");
+  let declaredBytes = 0;
   let relevantBytes = 0;
   for (const file of files) {
     if (file.size > MAX_ARCHIVE_BYTES) throw new Error(`${file.name} 超過 250 MB 安全上限。`);
     let unpacked;
+    let declaredLimitHit = false;
     try {
       unpacked = unzipSync(new Uint8Array(await file.arrayBuffer()), {
         filter: (entry) => {
+          if (!/\.(json|html?)$/i.test(entry.name)) return false;
           const size = Number(entry.originalSize || 0);
-          return /\.(json|html?)$/i.test(entry.name) && (!size || size <= MAX_ENTRY_BYTES);
+          if (size > MAX_ENTRY_BYTES) return false;
+          // Count declared sizes before inflating so a crafted ZIP full of
+          // near-limit entries cannot exhaust memory ahead of the post-check.
+          if (declaredBytes + size > MAX_RELEVANT_BYTES) {
+            declaredLimitHit = true;
+            throw limitError();
+          }
+          declaredBytes += size;
+          return true;
         }
       });
-    } catch {
+    } catch (error) {
+      if (declaredLimitHit) throw error;
       throw new Error(`${file.name} 無法解壓；檔案可能損壞或使用密碼加密。請重新從 Meta 下載官方 ZIP。`);
     }
     for (const [name, bytes] of Object.entries(unpacked)) {
       relevantBytes += bytes.length;
-      if (bytes.length > MAX_ENTRY_BYTES || relevantBytes > MAX_RELEVANT_BYTES) throw new Error("官方 ZIP 的可讀內容超過 80 MB 安全解析上限。");
+      if (bytes.length > MAX_ENTRY_BYTES || relevantBytes > MAX_RELEVANT_BYTES) throw limitError();
       entries.push({ name: `${file.name}/${name}`, text: strFromU8(bytes), lastModified: file.lastModified });
     }
   }

@@ -25,6 +25,7 @@ initialize().catch((error) => {
 
 async function initialize() {
   updateBbsClock();
+  setInterval(updateBbsClock, 30_000);
   const stored = await chrome.storage.local.get(["tfkProfiles", "tfkActiveProfile", "tfkTheme"]);
   applyTheme(normalizeTheme(stored.tfkTheme));
   const migration = TFKDataModel.migrateProfiles(stored.tfkProfiles || {});
