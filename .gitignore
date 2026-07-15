@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+threads-follow-keeper-v*/
+*.zip
+*.sha256
+*.crx
+.DS_Store

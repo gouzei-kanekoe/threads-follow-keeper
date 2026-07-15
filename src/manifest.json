@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Threads 名單備份與互追結算",
+  "description": "只讀取 Meta 官方 Threads 資料 ZIP，在本機完成互追結算並匯出 HTML 或 Excel。",
+  "version": "2.0.0",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "unlimitedStorage"],
+  "action": {
+    "default_title": "Threads 互追結算",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

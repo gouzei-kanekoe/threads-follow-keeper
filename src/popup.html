@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threads 互追結算</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <div class="bbs-only bbs-sitebar" aria-hidden="true">
+      <strong>ThreadsFollowKeeper BBS</strong>
+      <span>guest</span>
+      <time id="bbs-clock">--:--</time>
+    </div>
+    <div class="bbs-only bbs-path" aria-hidden="true">/主選單/互追結算</div>
+    <header class="popup-header">
+      <div class="brand-mark" aria-hidden="true">＠</div>
+      <div class="brand-copy">
+        <p class="eyebrow">LOCAL ONLY</p>
+        <h1>Threads 互追結算</h1>
+      </div>
+      <label class="theme-control">
+        <span>主題</span>
+        <select id="theme-select" aria-label="選擇介面主題">
+          <option value="light">白色</option>
+          <option value="dark">深灰</option>
+          <option value="win95">Windows 95</option>
+          <option value="bbs">PTT／DISP BBS</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="status-card" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div>
+        <p id="status-title">正在檢查本機資料…</p>
+        <small id="status-detail">官方 ZIP 不會離開你的裝置</small>
+      </div>
+    </section>
+
+    <div class="main-actions">
+      <button id="start-import" class="action primary" type="button">
+        <span class="action-number">01</span>
+        <span class="bbs-only bbs-key" aria-hidden="true">1)</span>
+        <span class="action-copy">
+          <strong>下載並匯入官方資料</strong>
+          <small>查看教學，準備 Meta 官方 ZIP</small>
+        </span>
+        <span class="action-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button id="open-results" class="action secondary" type="button" disabled>
+        <span class="action-number">02</span>
+        <span class="bbs-only bbs-key" aria-hidden="true">2)</span>
+        <span class="action-copy">
+          <strong>查看上次結算</strong>
+          <small id="result-hint">首次使用，尚無資料</small>
+        </span>
+        <span class="action-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
+
+    <p class="privacy-note"><span aria-hidden="true">⌁</span> 只接受官方 ZIP・只在本機解析・不會上傳</p>
+    <div class="bbs-only bbs-commandbar" aria-hidden="true"><span>↑↓ 選擇</span><span>Enter 進入</span><span>q 離開</span></div>
+    <p id="notice" class="notice" role="status"></p>
+  </main>
+  <script src="data-model.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

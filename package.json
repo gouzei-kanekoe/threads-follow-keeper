@@ -1,0 +1,17 @@
+{
+  "name": "threads-follow-keeper",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Local-only Chrome extension for comparing Threads relationships from official Meta ZIP exports.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs && npm run check",
+    "package": "npm run build && npm run check && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.2"
+  }
+}
